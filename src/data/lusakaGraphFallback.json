@@ -1,0 +1,1688 @@
+{
+  "version": 0.6,
+  "generator": "Lusaka OSM Fallback Graph",
+  "elements": [
+    {
+      "type": "way",
+      "id": 500001,
+      "nodes": [
+        100001,
+        100002,
+        100003,
+        100004,
+        100005,
+        100006,
+        100007
+      ],
+      "geometry": [
+        {
+          "lat": -15.432,
+          "lon": 28.248
+        },
+        {
+          "lat": -15.4268,
+          "lon": 28.2528
+        },
+        {
+          "lat": -15.4252,
+          "lon": 28.2582
+        },
+        {
+          "lat": -15.4202,
+          "lon": 28.2652
+        },
+        {
+          "lat": -15.415,
+          "lon": 28.2718
+        },
+        {
+          "lat": -15.4112,
+          "lon": 28.2772
+        },
+        {
+          "lat": -15.4086,
+          "lon": 28.2812
+        }
+      ],
+      "tags": {
+        "name": "Lumumba Road",
+        "highway": "primary",
+        "maxspeed": "50"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500002,
+      "nodes": [
+        100007,
+        100026,
+        100027,
+        100028,
+        100029,
+        100030,
+        100031
+      ],
+      "geometry": [
+        {
+          "lat": -15.4086,
+          "lon": 28.2812
+        },
+        {
+          "lat": -15.4018,
+          "lon": 28.2912
+        },
+        {
+          "lat": -15.3948,
+          "lon": 28.3016
+        },
+        {
+          "lat": -15.3907,
+          "lon": 28.3065
+        },
+        {
+          "lat": -15.3918,
+          "lon": 28.3168
+        },
+        {
+          "lat": -15.3936,
+          "lon": 28.3238
+        },
+        {
+          "lat": -15.3924,
+          "lon": 28.3348
+        }
+      ],
+      "tags": {
+        "name": "Great East Road",
+        "highway": "trunk",
+        "maxspeed": "65"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500003,
+      "nodes": [
+        100007,
+        100014,
+        100015,
+        100016
+      ],
+      "geometry": [
+        {
+          "lat": -15.4086,
+          "lon": 28.2812
+        },
+        {
+          "lat": -15.4114,
+          "lon": 28.282
+        },
+        {
+          "lat": -15.4178,
+          "lon": 28.2832
+        },
+        {
+          "lat": -15.4238,
+          "lon": 28.2841
+        }
+      ],
+      "tags": {
+        "name": "Cairo Road",
+        "highway": "primary",
+        "maxspeed": "45"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500004,
+      "nodes": [
+        100016,
+        100018,
+        100019,
+        100020
+      ],
+      "geometry": [
+        {
+          "lat": -15.4238,
+          "lon": 28.2841
+        },
+        {
+          "lat": -15.4312,
+          "lon": 28.2812
+        },
+        {
+          "lat": -15.4392,
+          "lon": 28.2772
+        },
+        {
+          "lat": -15.4482,
+          "lon": 28.2738
+        }
+      ],
+      "tags": {
+        "name": "Kafue Road",
+        "highway": "trunk",
+        "maxspeed": "60"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500005,
+      "nodes": [
+        100016,
+        100055,
+        100056,
+        100057,
+        100058,
+        100059
+      ],
+      "geometry": [
+        {
+          "lat": -15.4238,
+          "lon": 28.2841
+        },
+        {
+          "lat": -15.4212,
+          "lon": 28.2925
+        },
+        {
+          "lat": -15.4222,
+          "lon": 28.3036
+        },
+        {
+          "lat": -15.4242,
+          "lon": 28.3112
+        },
+        {
+          "lat": -15.4272,
+          "lon": 28.3145
+        },
+        {
+          "lat": -15.4352,
+          "lon": 28.3182
+        }
+      ],
+      "tags": {
+        "name": "Independence Avenue",
+        "highway": "primary",
+        "maxspeed": "55"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500006,
+      "nodes": [
+        100007,
+        100041,
+        100042
+      ],
+      "geometry": [
+        {
+          "lat": -15.4086,
+          "lon": 28.2812
+        },
+        {
+          "lat": -15.4122,
+          "lon": 28.2885
+        },
+        {
+          "lat": -15.4084,
+          "lon": 28.2952
+        }
+      ],
+      "tags": {
+        "name": "Church Road",
+        "highway": "secondary",
+        "maxspeed": "45"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500007,
+      "nodes": [
+        100042,
+        100043,
+        100027
+      ],
+      "geometry": [
+        {
+          "lat": -15.4084,
+          "lon": 28.2952
+        },
+        {
+          "lat": -15.4048,
+          "lon": 28.2985
+        },
+        {
+          "lat": -15.3948,
+          "lon": 28.3016
+        }
+      ],
+      "tags": {
+        "name": "Addis Ababa Drive",
+        "highway": "secondary",
+        "maxspeed": "50"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500008,
+      "nodes": [
+        100028,
+        100048,
+        100050,
+        100060
+      ],
+      "geometry": [
+        {
+          "lat": -15.3907,
+          "lon": 28.3065
+        },
+        {
+          "lat": -15.4018,
+          "lon": 28.3095
+        },
+        {
+          "lat": -15.3985,
+          "lon": 28.3212
+        },
+        {
+          "lat": -15.4095,
+          "lon": 28.3268
+        }
+      ],
+      "tags": {
+        "name": "Alick Nkhata Road",
+        "highway": "secondary",
+        "maxspeed": "50"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500009,
+      "nodes": [
+        100060,
+        100061,
+        100062,
+        100063
+      ],
+      "geometry": [
+        {
+          "lat": -15.4095,
+          "lon": 28.3268
+        },
+        {
+          "lat": -15.4165,
+          "lon": 28.3282
+        },
+        {
+          "lat": -15.4216,
+          "lon": 28.3312
+        },
+        {
+          "lat": -15.4229,
+          "lon": 28.3358
+        }
+      ],
+      "tags": {
+        "name": "Kabulonga Road",
+        "highway": "secondary",
+        "maxspeed": "45"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500010,
+      "nodes": [
+        100018,
+        100072,
+        100073,
+        100075,
+        100076,
+        100077
+      ],
+      "geometry": [
+        {
+          "lat": -15.4312,
+          "lon": 28.2812
+        },
+        {
+          "lat": -15.4388,
+          "lon": 28.2882
+        },
+        {
+          "lat": -15.4395,
+          "lon": 28.2968
+        },
+        {
+          "lat": -15.4445,
+          "lon": 28.3015
+        },
+        {
+          "lat": -15.4488,
+          "lon": 28.3046
+        },
+        {
+          "lat": -15.4472,
+          "lon": 28.3138
+        }
+      ],
+      "tags": {
+        "name": "Chilumbulu Road",
+        "highway": "secondary",
+        "maxspeed": "45"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500011,
+      "nodes": [
+        100003,
+        100009,
+        100010,
+        100011,
+        100016
+      ],
+      "geometry": [
+        {
+          "lat": -15.4252,
+          "lon": 28.2582
+        },
+        {
+          "lat": -15.431,
+          "lon": 28.2615
+        },
+        {
+          "lat": -15.4272,
+          "lon": 28.2685
+        },
+        {
+          "lat": -15.4248,
+          "lon": 28.2755
+        },
+        {
+          "lat": -15.4238,
+          "lon": 28.2841
+        }
+      ],
+      "tags": {
+        "name": "Los Angeles Boulevard",
+        "highway": "secondary",
+        "maxspeed": "45"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500012,
+      "nodes": [
+        100007,
+        100021,
+        100022,
+        100023,
+        100016
+      ],
+      "geometry": [
+        {
+          "lat": -15.4086,
+          "lon": 28.2812
+        },
+        {
+          "lat": -15.4116,
+          "lon": 28.2804
+        },
+        {
+          "lat": -15.4178,
+          "lon": 28.2814
+        },
+        {
+          "lat": -15.4235,
+          "lon": 28.2822
+        },
+        {
+          "lat": -15.4238,
+          "lon": 28.2841
+        }
+      ],
+      "tags": {
+        "name": "Cha Cha Cha Road",
+        "highway": "tertiary"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500013,
+      "nodes": [
+        100006,
+        100021,
+        100022,
+        100023,
+        100018
+      ],
+      "geometry": [
+        {
+          "lat": -15.4112,
+          "lon": 28.2772
+        },
+        {
+          "lat": -15.4116,
+          "lon": 28.2804
+        },
+        {
+          "lat": -15.4178,
+          "lon": 28.2814
+        },
+        {
+          "lat": -15.4235,
+          "lon": 28.2822
+        },
+        {
+          "lat": -15.4312,
+          "lon": 28.2812
+        }
+      ],
+      "tags": {
+        "name": "Freedom Way",
+        "highway": "tertiary"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500014,
+      "nodes": [
+        100014,
+        100024,
+        100025,
+        100017
+      ],
+      "geometry": [
+        {
+          "lat": -15.4114,
+          "lon": 28.282
+        },
+        {
+          "lat": -15.4118,
+          "lon": 28.2845
+        },
+        {
+          "lat": -15.4172,
+          "lon": 28.2858
+        },
+        {
+          "lat": -15.4268,
+          "lon": 28.2862
+        }
+      ],
+      "tags": {
+        "name": "Dedan Kimathi Road",
+        "highway": "residential"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500015,
+      "nodes": [
+        100015,
+        100025,
+        100055
+      ],
+      "geometry": [
+        {
+          "lat": -15.4178,
+          "lon": 28.2832
+        },
+        {
+          "lat": -15.4172,
+          "lon": 28.2858
+        },
+        {
+          "lat": -15.4212,
+          "lon": 28.2925
+        }
+      ],
+      "tags": {
+        "name": "Nasser Road",
+        "highway": "tertiary"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500016,
+      "nodes": [
+        100001,
+        100008,
+        100009
+      ],
+      "geometry": [
+        {
+          "lat": -15.432,
+          "lon": 28.248
+        },
+        {
+          "lat": -15.4355,
+          "lon": 28.2545
+        },
+        {
+          "lat": -15.431,
+          "lon": 28.2615
+        }
+      ],
+      "tags": {
+        "name": "Kanyama West Backlane",
+        "highway": "unclassified"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500017,
+      "nodes": [
+        100002,
+        100008
+      ],
+      "geometry": [
+        {
+          "lat": -15.4268,
+          "lon": 28.2528
+        },
+        {
+          "lat": -15.4355,
+          "lon": 28.2545
+        }
+      ],
+      "tags": {
+        "name": "Kanyama Depot Link",
+        "highway": "service"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500018,
+      "nodes": [
+        100004,
+        100010,
+        100012,
+        100018
+      ],
+      "geometry": [
+        {
+          "lat": -15.4202,
+          "lon": 28.2652
+        },
+        {
+          "lat": -15.4272,
+          "lon": 28.2685
+        },
+        {
+          "lat": -15.4292,
+          "lon": 28.2768
+        },
+        {
+          "lat": -15.4312,
+          "lon": 28.2812
+        }
+      ],
+      "tags": {
+        "name": "Chibolya Residential Cut",
+        "highway": "residential"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500019,
+      "nodes": [
+        100005,
+        100011,
+        100023
+      ],
+      "geometry": [
+        {
+          "lat": -15.415,
+          "lon": 28.2718
+        },
+        {
+          "lat": -15.4248,
+          "lon": 28.2755
+        },
+        {
+          "lat": -15.4235,
+          "lon": 28.2822
+        }
+      ],
+      "tags": {
+        "name": "Soweto Market Bypass",
+        "highway": "living_street"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500020,
+      "nodes": [
+        100009,
+        100013,
+        100019
+      ],
+      "geometry": [
+        {
+          "lat": -15.431,
+          "lon": 28.2615
+        },
+        {
+          "lat": -15.4358,
+          "lon": 28.273
+        },
+        {
+          "lat": -15.4392,
+          "lon": 28.2772
+        }
+      ],
+      "tags": {
+        "name": "Misisi Connector",
+        "highway": "unclassified"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500021,
+      "nodes": [
+        100012,
+        100017,
+        100069
+      ],
+      "geometry": [
+        {
+          "lat": -15.4292,
+          "lon": 28.2768
+        },
+        {
+          "lat": -15.4268,
+          "lon": 28.2862
+        },
+        {
+          "lat": -15.4275,
+          "lon": 28.2932
+        }
+      ],
+      "tags": {
+        "name": "Kamwala Link Road",
+        "highway": "residential"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500022,
+      "nodes": [
+        100007,
+        100032,
+        100026
+      ],
+      "geometry": [
+        {
+          "lat": -15.4086,
+          "lon": 28.2812
+        },
+        {
+          "lat": -15.4055,
+          "lon": 28.2845
+        },
+        {
+          "lat": -15.4018,
+          "lon": 28.2912
+        }
+      ],
+      "tags": {
+        "name": "Kabelenga Road",
+        "highway": "tertiary"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500023,
+      "nodes": [
+        100032,
+        100033,
+        100034,
+        100035,
+        100027
+      ],
+      "geometry": [
+        {
+          "lat": -15.4055,
+          "lon": 28.2845
+        },
+        {
+          "lat": -15.399,
+          "lon": 28.2872
+        },
+        {
+          "lat": -15.3965,
+          "lon": 28.2942
+        },
+        {
+          "lat": -15.3932,
+          "lon": 28.2995
+        },
+        {
+          "lat": -15.3948,
+          "lon": 28.3016
+        }
+      ],
+      "tags": {
+        "name": "Paseli Road",
+        "highway": "residential"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500024,
+      "nodes": [
+        100033,
+        100036,
+        100037,
+        100038,
+        100028
+      ],
+      "geometry": [
+        {
+          "lat": -15.399,
+          "lon": 28.2872
+        },
+        {
+          "lat": -15.3925,
+          "lon": 28.2885
+        },
+        {
+          "lat": -15.3902,
+          "lon": 28.2955
+        },
+        {
+          "lat": -15.3885,
+          "lon": 28.3035
+        },
+        {
+          "lat": -15.3907,
+          "lon": 28.3065
+        }
+      ],
+      "tags": {
+        "name": "Zambezi Road",
+        "highway": "tertiary"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500025,
+      "nodes": [
+        100034,
+        100037
+      ],
+      "geometry": [
+        {
+          "lat": -15.3965,
+          "lon": 28.2942
+        },
+        {
+          "lat": -15.3902,
+          "lon": 28.2955
+        }
+      ],
+      "tags": {
+        "name": "Luanshya Road",
+        "highway": "residential"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500026,
+      "nodes": [
+        100026,
+        100034,
+        100038
+      ],
+      "geometry": [
+        {
+          "lat": -15.4018,
+          "lon": 28.2912
+        },
+        {
+          "lat": -15.3965,
+          "lon": 28.2942
+        },
+        {
+          "lat": -15.3885,
+          "lon": 28.3035
+        }
+      ],
+      "tags": {
+        "name": "Makishi Road",
+        "highway": "tertiary"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500027,
+      "nodes": [
+        100028,
+        100039,
+        100040,
+        100029
+      ],
+      "geometry": [
+        {
+          "lat": -15.3907,
+          "lon": 28.3065
+        },
+        {
+          "lat": -15.3868,
+          "lon": 28.3072
+        },
+        {
+          "lat": -15.3875,
+          "lon": 28.3158
+        },
+        {
+          "lat": -15.3918,
+          "lon": 28.3168
+        }
+      ],
+      "tags": {
+        "name": "Olympia Park Drive",
+        "highway": "residential"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500028,
+      "nodes": [
+        100038,
+        100039
+      ],
+      "geometry": [
+        {
+          "lat": -15.3885,
+          "lon": 28.3035
+        },
+        {
+          "lat": -15.3868,
+          "lon": 28.3072
+        }
+      ],
+      "tags": {
+        "name": "Chilubi Road",
+        "highway": "living_street"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500029,
+      "nodes": [
+        100041,
+        100044,
+        100045,
+        100046,
+        100048
+      ],
+      "geometry": [
+        {
+          "lat": -15.4122,
+          "lon": 28.2885
+        },
+        {
+          "lat": -15.4058,
+          "lon": 28.2915
+        },
+        {
+          "lat": -15.4032,
+          "lon": 28.3002
+        },
+        {
+          "lat": -15.4005,
+          "lon": 28.3068
+        },
+        {
+          "lat": -15.4018,
+          "lon": 28.3095
+        }
+      ],
+      "tags": {
+        "name": "Lagos Road",
+        "highway": "tertiary"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500030,
+      "nodes": [
+        100026,
+        100044,
+        100042
+      ],
+      "geometry": [
+        {
+          "lat": -15.4018,
+          "lon": 28.2912
+        },
+        {
+          "lat": -15.4058,
+          "lon": 28.2915
+        },
+        {
+          "lat": -15.4084,
+          "lon": 28.2952
+        }
+      ],
+      "tags": {
+        "name": "Kudu Road",
+        "highway": "residential"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500031,
+      "nodes": [
+        100043,
+        100047,
+        100048,
+        100049,
+        100050
+      ],
+      "geometry": [
+        {
+          "lat": -15.4048,
+          "lon": 28.2985
+        },
+        {
+          "lat": -15.3992,
+          "lon": 28.3012
+        },
+        {
+          "lat": -15.4018,
+          "lon": 28.3095
+        },
+        {
+          "lat": -15.3982,
+          "lon": 28.3165
+        },
+        {
+          "lat": -15.3985,
+          "lon": 28.3212
+        }
+      ],
+      "tags": {
+        "name": "Nangwenya Road",
+        "highway": "tertiary"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500032,
+      "nodes": [
+        100027,
+        100047,
+        100045
+      ],
+      "geometry": [
+        {
+          "lat": -15.3948,
+          "lon": 28.3016
+        },
+        {
+          "lat": -15.3992,
+          "lon": 28.3012
+        },
+        {
+          "lat": -15.4032,
+          "lon": 28.3002
+        }
+      ],
+      "tags": {
+        "name": "Manchinchi Back Link",
+        "highway": "unclassified"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500033,
+      "nodes": [
+        100030,
+        100050,
+        100051,
+        100054
+      ],
+      "geometry": [
+        {
+          "lat": -15.3936,
+          "lon": 28.3238
+        },
+        {
+          "lat": -15.3985,
+          "lon": 28.3212
+        },
+        {
+          "lat": -15.4055,
+          "lon": 28.3215
+        },
+        {
+          "lat": -15.4112,
+          "lon": 28.3148
+        }
+      ],
+      "tags": {
+        "name": "Thabo Mbeki Road",
+        "highway": "tertiary"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500034,
+      "nodes": [
+        100055,
+        100052,
+        100053,
+        100054,
+        100061
+      ],
+      "geometry": [
+        {
+          "lat": -15.4212,
+          "lon": 28.2925
+        },
+        {
+          "lat": -15.4148,
+          "lon": 28.2982
+        },
+        {
+          "lat": -15.4125,
+          "lon": 28.3065
+        },
+        {
+          "lat": -15.4112,
+          "lon": 28.3148
+        },
+        {
+          "lat": -15.4165,
+          "lon": 28.3282
+        }
+      ],
+      "tags": {
+        "name": "Haile Selassie Avenue",
+        "highway": "tertiary"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500035,
+      "nodes": [
+        100042,
+        100052,
+        100056
+      ],
+      "geometry": [
+        {
+          "lat": -15.4084,
+          "lon": 28.2952
+        },
+        {
+          "lat": -15.4148,
+          "lon": 28.2982
+        },
+        {
+          "lat": -15.4222,
+          "lon": 28.3036
+        }
+      ],
+      "tags": {
+        "name": "United Nations Avenue",
+        "highway": "residential"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500036,
+      "nodes": [
+        100045,
+        100053,
+        100056
+      ],
+      "geometry": [
+        {
+          "lat": -15.4032,
+          "lon": 28.3002
+        },
+        {
+          "lat": -15.4125,
+          "lon": 28.3065
+        },
+        {
+          "lat": -15.4222,
+          "lon": 28.3036
+        }
+      ],
+      "tags": {
+        "name": "Omelo Mumba Road",
+        "highway": "residential"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500037,
+      "nodes": [
+        100048,
+        100054,
+        100057
+      ],
+      "geometry": [
+        {
+          "lat": -15.4018,
+          "lon": 28.3095
+        },
+        {
+          "lat": -15.4112,
+          "lon": 28.3148
+        },
+        {
+          "lat": -15.4242,
+          "lon": 28.3112
+        }
+      ],
+      "tags": {
+        "name": "Brentwood Drive",
+        "highway": "residential"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500038,
+      "nodes": [
+        100029,
+        100049
+      ],
+      "geometry": [
+        {
+          "lat": -15.3918,
+          "lon": 28.3168
+        },
+        {
+          "lat": -15.3982,
+          "lon": 28.3165
+        }
+      ],
+      "tags": {
+        "name": "Showgrounds Service Cut",
+        "highway": "service"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500039,
+      "nodes": [
+        100051,
+        100060,
+        100061,
+        100062
+      ],
+      "geometry": [
+        {
+          "lat": -15.4055,
+          "lon": 28.3215
+        },
+        {
+          "lat": -15.4095,
+          "lon": 28.3268
+        },
+        {
+          "lat": -15.4165,
+          "lon": 28.3282
+        },
+        {
+          "lat": -15.4216,
+          "lon": 28.3312
+        }
+      ],
+      "tags": {
+        "name": "Bishops Road",
+        "highway": "tertiary"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500040,
+      "nodes": [
+        100060,
+        100064,
+        100063,
+        100065
+      ],
+      "geometry": [
+        {
+          "lat": -15.4095,
+          "lon": 28.3268
+        },
+        {
+          "lat": -15.4158,
+          "lon": 28.3355
+        },
+        {
+          "lat": -15.4229,
+          "lon": 28.3358
+        },
+        {
+          "lat": -15.4285,
+          "lon": 28.3345
+        }
+      ],
+      "tags": {
+        "name": "Chindo Road",
+        "highway": "residential"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500041,
+      "nodes": [
+        100058,
+        100062,
+        100066,
+        100059
+      ],
+      "geometry": [
+        {
+          "lat": -15.4272,
+          "lon": 28.3145
+        },
+        {
+          "lat": -15.4216,
+          "lon": 28.3312
+        },
+        {
+          "lat": -15.4304,
+          "lon": 28.3264
+        },
+        {
+          "lat": -15.4352,
+          "lon": 28.3182
+        }
+      ],
+      "tags": {
+        "name": "Sable Road",
+        "highway": "tertiary"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500042,
+      "nodes": [
+        100066,
+        100067,
+        100079
+      ],
+      "geometry": [
+        {
+          "lat": -15.4304,
+          "lon": 28.3264
+        },
+        {
+          "lat": -15.4342,
+          "lon": 28.3278
+        },
+        {
+          "lat": -15.4418,
+          "lon": 28.3215
+        }
+      ],
+      "tags": {
+        "name": "Leopards Hill Connector",
+        "highway": "tertiary"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500043,
+      "nodes": [
+        100063,
+        100068,
+        100065,
+        100067
+      ],
+      "geometry": [
+        {
+          "lat": -15.4229,
+          "lon": 28.3358
+        },
+        {
+          "lat": -15.4265,
+          "lon": 28.342
+        },
+        {
+          "lat": -15.4285,
+          "lon": 28.3345
+        },
+        {
+          "lat": -15.4342,
+          "lon": 28.3278
+        }
+      ],
+      "tags": {
+        "name": "Twin Palm Road",
+        "highway": "unclassified"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500044,
+      "nodes": [
+        100064,
+        100061
+      ],
+      "geometry": [
+        {
+          "lat": -15.4158,
+          "lon": 28.3355
+        },
+        {
+          "lat": -15.4165,
+          "lon": 28.3282
+        }
+      ],
+      "tags": {
+        "name": "Roan Road",
+        "highway": "living_street"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500045,
+      "nodes": [
+        100017,
+        100069,
+        100070,
+        100071,
+        100059
+      ],
+      "geometry": [
+        {
+          "lat": -15.4268,
+          "lon": 28.2862
+        },
+        {
+          "lat": -15.4275,
+          "lon": 28.2932
+        },
+        {
+          "lat": -15.4322,
+          "lon": 28.3018
+        },
+        {
+          "lat": -15.4358,
+          "lon": 28.3102
+        },
+        {
+          "lat": -15.4352,
+          "lon": 28.3182
+        }
+      ],
+      "tags": {
+        "name": "Burma Road",
+        "highway": "tertiary"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500046,
+      "nodes": [
+        100055,
+        100069,
+        100072
+      ],
+      "geometry": [
+        {
+          "lat": -15.4212,
+          "lon": 28.2925
+        },
+        {
+          "lat": -15.4275,
+          "lon": 28.2932
+        },
+        {
+          "lat": -15.4388,
+          "lon": 28.2882
+        }
+      ],
+      "tags": {
+        "name": "Yotam Muleya Road",
+        "highway": "residential"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500047,
+      "nodes": [
+        100056,
+        100070,
+        100073
+      ],
+      "geometry": [
+        {
+          "lat": -15.4222,
+          "lon": 28.3036
+        },
+        {
+          "lat": -15.4322,
+          "lon": 28.3018
+        },
+        {
+          "lat": -15.4395,
+          "lon": 28.2968
+        }
+      ],
+      "tags": {
+        "name": "Kasama Road",
+        "highway": "residential"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500048,
+      "nodes": [
+        100057,
+        100071,
+        100074
+      ],
+      "geometry": [
+        {
+          "lat": -15.4242,
+          "lon": 28.3112
+        },
+        {
+          "lat": -15.4358,
+          "lon": 28.3102
+        },
+        {
+          "lat": -15.4408,
+          "lon": 28.3048
+        }
+      ],
+      "tags": {
+        "name": "Mbala Road",
+        "highway": "residential"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500049,
+      "nodes": [
+        100072,
+        100078,
+        100076
+      ],
+      "geometry": [
+        {
+          "lat": -15.4388,
+          "lon": 28.2882
+        },
+        {
+          "lat": -15.4478,
+          "lon": 28.2918
+        },
+        {
+          "lat": -15.4488,
+          "lon": 28.3046
+        }
+      ],
+      "tags": {
+        "name": "Chilenje North Link",
+        "highway": "unclassified"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500050,
+      "nodes": [
+        100073,
+        100075,
+        100074
+      ],
+      "geometry": [
+        {
+          "lat": -15.4395,
+          "lon": 28.2968
+        },
+        {
+          "lat": -15.4445,
+          "lon": 28.3015
+        },
+        {
+          "lat": -15.4408,
+          "lon": 28.3048
+        }
+      ],
+      "tags": {
+        "name": "Chilenje Service Loop",
+        "highway": "living_street"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500051,
+      "nodes": [
+        100059,
+        100079,
+        100077
+      ],
+      "geometry": [
+        {
+          "lat": -15.4352,
+          "lon": 28.3182
+        },
+        {
+          "lat": -15.4418,
+          "lon": 28.3215
+        },
+        {
+          "lat": -15.4472,
+          "lon": 28.3138
+        }
+      ],
+      "tags": {
+        "name": "Nyumba Yanga Bypass",
+        "highway": "unclassified"
+      }
+    },
+    {
+      "type": "way",
+      "id": 500052,
+      "nodes": [
+        100019,
+        100078,
+        100020
+      ],
+      "geometry": [
+        {
+          "lat": -15.4392,
+          "lon": 28.2772
+        },
+        {
+          "lat": -15.4478,
+          "lon": 28.2918
+        },
+        {
+          "lat": -15.4482,
+          "lon": 28.2738
+        }
+      ],
+      "tags": {
+        "name": "Chawama Feeder Road",
+        "highway": "unclassified"
+      }
+    },
+    {
+      "type": "node",
+      "id": 900001,
+      "lat": -15.4116,
+      "lon": 28.2818,
+      "tags": {
+        "amenity": "fuel",
+        "name": "TotalEnergies Cairo North",
+        "brand": "TotalEnergies",
+        "addr:street": "Cairo Road"
+      }
+    },
+    {
+      "type": "node",
+      "id": 900002,
+      "lat": -15.3924,
+      "lon": 28.3022,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Puma Manda Hill",
+        "brand": "Puma",
+        "addr:street": "Great East Road"
+      }
+    },
+    {
+      "type": "node",
+      "id": 900003,
+      "lat": -15.4215,
+      "lon": 28.2636,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Mount Meru Lumumba",
+        "brand": "Mount Meru",
+        "addr:street": "Lumumba Road"
+      }
+    },
+    {
+      "type": "node",
+      "id": 900004,
+      "lat": -15.4216,
+      "lon": 28.3312,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Engen Kabulonga",
+        "brand": "Engen",
+        "addr:street": "Kabulonga Road"
+      }
+    },
+    {
+      "type": "node",
+      "id": 900005,
+      "lat": -15.4342,
+      "lon": 28.3142,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Petroda Woodlands",
+        "brand": "Petroda",
+        "addr:street": "Independence Avenue"
+      }
+    },
+    {
+      "type": "node",
+      "id": 900006,
+      "lat": -15.4376,
+      "lon": 28.2749,
+      "tags": {
+        "amenity": "fuel",
+        "name": "Puma Kafue Road",
+        "brand": "Puma",
+        "addr:street": "Kafue Road"
+      }
+    }
+  ]
+}

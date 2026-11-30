@@ -1,0 +1,98 @@
+import { ZambiaHub } from '../types/logistics';
+
+export const ZAMBIA_BBOX: [number, number, number, number] = [-18.08, 21.99, -8.22, 33.71];
+export const ZAMBIA_OVERVIEW_CENTER: [number, number] = [-13.45, 27.85];
+export const ZAMBIA_OVERVIEW_ZOOM = 6;
+
+export const ZAMBIA_HUBS: ZambiaHub[] = [
+  {
+    id: 'lusaka',
+    name: 'Lusaka',
+    province: 'Lusaka Province',
+    lat: -15.4167,
+    lng: 28.2833,
+    zoom: 13.2,
+    subtitle: 'Capital · T1 / T2 / T4 / M9 Hub',
+  },
+  {
+    id: 'ndola',
+    name: 'Ndola',
+    province: 'Copperbelt',
+    lat: -12.9587,
+    lng: 28.6366,
+    zoom: 13.2,
+    subtitle: 'Copperbelt Hub · President Ave & T3',
+  },
+  {
+    id: 'kitwe',
+    name: 'Kitwe',
+    province: 'Copperbelt',
+    lat: -12.8024,
+    lng: 28.2132,
+    zoom: 13.2,
+    subtitle: 'Mining Hub · Independence Ave & T3',
+  },
+  {
+    id: 'livingstone',
+    name: 'Livingstone',
+    province: 'Southern',
+    lat: -17.8419,
+    lng: 25.8543,
+    zoom: 13.2,
+    subtitle: 'Southern Terminus · T1 Corridor',
+  },
+  {
+    id: 'kabwe',
+    name: 'Kabwe',
+    province: 'Central',
+    lat: -14.4469,
+    lng: 28.4464,
+    zoom: 13.2,
+    subtitle: 'Central Freight Junction · T2',
+  },
+  {
+    id: 'chipata',
+    name: 'Chipata',
+    province: 'Eastern',
+    lat: -13.6333,
+    lng: 32.65,
+    zoom: 13.2,
+    subtitle: 'Eastern Gateway · Great East Rd (T4)',
+  },
+  {
+    id: 'solwezi',
+    name: 'Solwezi',
+    province: 'North-Western',
+    lat: -12.1833,
+    lng: 26.4,
+    zoom: 13.2,
+    subtitle: 'North-Western Mining · T5 Corridor',
+  },
+  {
+    id: 'kasama',
+    name: 'Kasama',
+    province: 'Northern',
+    lat: -10.2129,
+    lng: 31.1808,
+    zoom: 13.2,
+    subtitle: 'Northern Hub · M1 Corridor',
+  },
+  {
+    id: 'mongu',
+    name: 'Mongu',
+    province: 'Western',
+    lat: -15.2796,
+    lng: 23.12,
+    zoom: 13.2,
+    subtitle: 'Western Terminus · M9 Corridor',
+  },
+  {
+    id: 'mansa',
+    name: 'Mansa',
+    province: 'Luapula',
+    lat: -11.1998,
+    lng: 28.8943,
+    zoom: 13.2,
+    subtitle: 'Luapula Hub · M3 / M13',
+  },
+];

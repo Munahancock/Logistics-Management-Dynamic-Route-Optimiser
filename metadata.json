@@ -1,0 +1,6 @@
+{
+  "name": "Strada — Lusaka Proactive Urban Logistics",
+  "description": "Proactive Urban Logistics Route Optimizer & Backroad Intelligence Command Center tailored for Lusaka, Zambia.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
