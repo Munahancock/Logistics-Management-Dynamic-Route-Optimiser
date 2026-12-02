@@ -72,6 +72,7 @@ export default function App() {
   const [isWeekend, setIsWeekend] = useState<boolean>(false);
 
   // Lusaka Friction & Fleet State
+  const [conditionsSet, setConditionsSet] = useState<boolean>(false);
   const [vehicle, setVehicle] = useState<VehicleType>('van');
   const [rainySeason, setRainySeason] = useState<boolean>(false);
   const [transitFriction, setTransitFriction] = useState<boolean>(true);
@@ -226,6 +227,7 @@ export default function App() {
   }, []);
 
   const handleStartPickRoute = useCallback(() => {
+    if (!conditionsSet) return;
     setIsNavigating(false);
     setSimulateMovement(false);
     setProactiveNotice(null);
@@ -233,14 +235,14 @@ export default function App() {
     setStopPoints([]);
     setDestinationPoint(null);
     setRoutePickMode('origin');
-  }, []);
+  }, [conditionsSet]);
 
   const handleStartAddStop = useCallback(() => {
-    if (!originPoint || !destinationPoint) return;
+    if (!conditionsSet || !originPoint || !destinationPoint) return;
     setIsNavigating(false);
     setSimulateMovement(false);
     setRoutePickMode('stops');
-  }, [originPoint, destinationPoint]);
+  }, [conditionsSet, originPoint, destinationPoint]);
 
   const handleFinishStops = useCallback(() => {
     setRoutePickMode('idle');
@@ -262,7 +264,7 @@ export default function App() {
 
   const handleAssignGeocodedPlace = useCallback(
     (place: GeocodedPlace, role: 'origin' | 'destination' | 'stop') => {
-      if (!graph) return;
+      if (!graph || !conditionsSet) return;
       const snapped = snapToNearestNode(graph, place.lat, place.lng);
       if (!snapped) return;
 
@@ -286,12 +288,12 @@ export default function App() {
         seq: (prev?.seq ?? 0) + 1,
       }));
     },
-    [graph]
+    [graph, conditionsSet]
   );
 
   const handleMapClickPoint = useCallback(
     (lat: number, lng: number) => {
-      if (!graph) return;
+      if (!graph || !conditionsSet) return;
       const snapped = snapToNearestNode(graph, lat, lng);
       if (!snapped) return;
 
@@ -307,7 +309,7 @@ export default function App() {
         setStopPoints((prev) => [...prev, snapped]);
       }
     },
-    [graph, routePickMode, originPoint, destinationPoint]
+    [graph, conditionsSet, routePickMode, originPoint, destinationPoint]
   );
 
   const liveAdjustments = useMemo<LiveCorridorAdjustment[] | undefined>(() => {
@@ -1070,6 +1072,7 @@ export default function App() {
         isResolvingOsrm={isResolvingOsrm}
         selectedCorridorId={selectedCorridorId}
         activeHub={activeHub}
+        conditionsSet={conditionsSet}
         departureMin={departureMin}
         isWeekend={isWeekend}
         vehicle={vehicle}
@@ -1088,11 +1091,27 @@ export default function App() {
         isPanelHidden={panelHidden}
         gpsTelemetry={gpsTelemetry}
         gpsError={gpsError}
-        onDepartureChange={setDepartureMin}
-        onWeekendToggle={() => setIsWeekend((w) => !w)}
-        onVehicleChange={setVehicle}
-        onRainyToggle={() => setRainySeason((r) => !r)}
-        onTransitToggle={() => setTransitFriction((t) => !t)}
+        onConfirmConditions={() => setConditionsSet(true)}
+        onDepartureChange={(min) => {
+          setConditionsSet(true);
+          setDepartureMin(min);
+        }}
+        onWeekendToggle={() => {
+          setConditionsSet(true);
+          setIsWeekend((w) => !w);
+        }}
+        onVehicleChange={(v) => {
+          setConditionsSet(true);
+          setVehicle(v);
+        }}
+        onRainyToggle={() => {
+          setConditionsSet(true);
+          setRainySeason((r) => !r);
+        }}
+        onTransitToggle={() => {
+          setConditionsSet(true);
+          setTransitFriction((t) => !t);
+        }}
         onTrafficLayerToggle={() => setShowTrafficLayer((t) => !t)}
         onBackroadsLayerToggle={() => setShowBackroadsLayer((b) => !b)}
         onFuelLayerToggle={() => setShowFuelStations((f) => !f)}

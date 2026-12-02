@@ -1,11 +1,9 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Bike,
   Car,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
-  ChevronUp,
   CloudRain,
   Crosshair,
   Fuel,
@@ -17,6 +15,7 @@ import {
   RefreshCw,
   RotateCcw,
   Search,
+  Settings,
   Square,
   Truck,
   Users,
@@ -48,6 +47,7 @@ interface DispatcherPanelProps {
   isResolvingOsrm: boolean;
   selectedCorridorId: string | null;
   activeHub: ZambiaHub | null;
+  conditionsSet: boolean;
   departureMin: number;
   isWeekend: boolean;
   vehicle: VehicleType;
@@ -66,6 +66,7 @@ interface DispatcherPanelProps {
   isPanelHidden: boolean;
   gpsTelemetry: DeviceGpsTelemetry | null;
   gpsError: string | null;
+  onConfirmConditions: () => void;
   onDepartureChange: (min: number) => void;
   onWeekendToggle: () => void;
   onVehicleChange: (v: VehicleType) => void;
@@ -89,7 +90,7 @@ interface DispatcherPanelProps {
   onAssignGeocodedPlace: (place: GeocodedPlace, role: 'origin' | 'destination' | 'stop') => void;
 }
 
-type PanelTab = 'router' | 'corridors' | 'fleet';
+type SettingsTab = 'corridors' | 'fleet';
 type ClassFilter = 'all' | 'intercity' | 'urban' | 'backroads';
 
 export const DispatcherPanel: React.FC<DispatcherPanelProps> = ({
@@ -102,6 +103,7 @@ export const DispatcherPanel: React.FC<DispatcherPanelProps> = ({
   isResolvingOsrm,
   selectedCorridorId,
   activeHub,
+  conditionsSet,
   departureMin,
   isWeekend,
   vehicle,
@@ -120,6 +122,7 @@ export const DispatcherPanel: React.FC<DispatcherPanelProps> = ({
   isPanelHidden,
   gpsTelemetry,
   gpsError,
+  onConfirmConditions,
   onDepartureChange,
   onWeekendToggle,
   onVehicleChange,
@@ -142,15 +145,13 @@ export const DispatcherPanel: React.FC<DispatcherPanelProps> = ({
   onRecenter,
   onAssignGeocodedPlace,
 }) => {
-  const [activeTab, setActiveTab] = useState<PanelTab>('router');
-  const [mobileExpanded, setMobileExpanded] = useState(false);
+  const [showConditions, setShowConditions] = useState(false);
+  const [settingsTab, setSettingsTab] = useState<SettingsTab>('corridors');
   const [searchQuery, setSearchQuery] = useState('');
   const [classFilter, setClassFilter] = useState<ClassFilter>('all');
   const [placeQuery, setPlaceQuery] = useState('');
   const [placeResults, setPlaceResults] = useState<GeocodedPlace[]>([]);
   const [isGeocoding, setIsGeocoding] = useState(false);
-
-  const dragStartYRef = useRef<number | null>(null);
 
   useEffect(() => {
     const trimmed = placeQuery.trim();
@@ -186,21 +187,6 @@ export const DispatcherPanel: React.FC<DispatcherPanelProps> = ({
       controller.abort();
     };
   }, [placeQuery]);
-
-  const handleTouchStart = (e: React.PointerEvent) => {
-    dragStartYRef.current = e.clientY;
-  };
-
-  const handleTouchEnd = (e: React.PointerEvent) => {
-    if (dragStartYRef.current === null) return;
-    const deltaY = e.clientY - dragStartYRef.current;
-    dragStartYRef.current = null;
-    if (deltaY < -28) {
-      setMobileExpanded(true);
-    } else if (deltaY > 28) {
-      setMobileExpanded(false);
-    }
-  };
 
   const peakLabel =
     departureMin >= 420 && departureMin <= 540
@@ -261,7 +247,6 @@ export const DispatcherPanel: React.FC<DispatcherPanelProps> = ({
         <button
           type="button"
           onClick={() => {
-            setMobileExpanded(true);
             onSetPanelHidden(false);
           }}
           aria-label="Show navigation panel"
@@ -278,32 +263,25 @@ export const DispatcherPanel: React.FC<DispatcherPanelProps> = ({
         aria-hidden={isPanelHidden}
         className={`
           panel-glass z-[1000] fixed flex flex-col text-white
-          left-0 right-0 bottom-0 rounded-t-[24px]
-          md:left-4 md:top-4 md:bottom-4 md:right-auto md:w-[390px] md:rounded-2xl
-          transition-[transform,max-height,opacity] duration-300 ease-out
+          left-0 right-0 bottom-0 h-[62vh] rounded-t-[24px]
+          md:left-4 md:top-4 md:bottom-4 md:right-auto md:w-[390px] md:h-auto md:rounded-2xl
+          transition-[transform,opacity] duration-300 ease-out
           ${isPanelHidden ? '-translate-x-[calc(100%+24px)] opacity-0 pointer-events-none' : 'translate-x-0 opacity-100'}
-          ${mobileExpanded ? 'max-h-[62vh]' : 'max-h-[144px] md:max-h-none'}
         `}
       >
-      {/* Mobile Drag Handle */}
-      <div
-        onPointerDown={handleTouchStart}
-        onPointerUp={handleTouchEnd}
-        className="md:hidden flex flex-col items-center pt-2 pb-1 px-4 cursor-grab active:cursor-grabbing shrink-0"
-      >
-        <button
-          type="button"
-          onClick={() => setMobileExpanded((prev) => !prev)}
-          aria-label={mobileExpanded ? 'Collapse panel' : 'Expand panel'}
-          className="w-10 h-1.5 rounded-full bg-white/30 hover:bg-white/50 transition-colors mb-2"
-        />
+      {/* Mobile Top Handle Spacer */}
+      <div className="md:hidden flex flex-col items-center pt-2 pb-1 px-4 shrink-0">
+        <div className="w-10 h-1.5 rounded-full bg-white/30 mb-2" aria-hidden="true" />
       </div>
 
       {/* Header Row */}
-      <div className="px-4 pt-1 pb-3 md:pt-4 border-b border-white/15 shrink-0">
-        <div className="flex items-center justify-between gap-2">
-          <div className="min-w-0">
+      <div className="h-[52px] md:h-[62px] px-4 border-b border-white/15 shrink-0 flex items-center">
+        <div className="w-full flex items-center justify-between gap-2">
+          <div className="min-w-0 flex items-baseline gap-2 whitespace-nowrap">
             <h1 className="text-lg font-bold tracking-tight text-white">Lusaka</h1>
+            {showConditions && (
+              <span className="text-xs font-medium text-neutral-400">Conditions</span>
+            )}
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
@@ -324,6 +302,26 @@ export const DispatcherPanel: React.FC<DispatcherPanelProps> = ({
             >
               <Crosshair className="w-3.5 h-3.5" />
             </button>
+            <button
+              type="button"
+              onClick={() => setShowConditions((prev) => !prev)}
+              aria-label="Corridors, Fleet & Routing Conditions"
+              aria-pressed={showConditions}
+              title="Set routing conditions, corridors & fleet layers"
+              className={`relative p-2 rounded-lg border transition-colors ${
+                showConditions
+                  ? 'bg-white text-black border-white'
+                  : 'bg-neutral-900 hover:bg-neutral-800 border-white/15 text-neutral-200 hover:text-white'
+              }`}
+            >
+              <Settings className="w-3.5 h-3.5" />
+              {!conditionsSet && !showConditions && (
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border-2 border-black animate-pulse"
+                />
+              )}
+            </button>
             {isNavigating && !isPanelHidden && (
               <button
                 type="button"
@@ -335,67 +333,14 @@ export const DispatcherPanel: React.FC<DispatcherPanelProps> = ({
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
             )}
-            <button
-              type="button"
-              onClick={() => setMobileExpanded((prev) => !prev)}
-              className="md:hidden p-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-white/15 text-neutral-200 transition-colors"
-              aria-label={mobileExpanded ? 'Collapse sheet' : 'Expand sheet'}
-            >
-              {mobileExpanded ? (
-                <ChevronDown className="w-3.5 h-3.5" />
-              ) : (
-                <ChevronUp className="w-3.5 h-3.5" />
-              )}
-            </button>
           </div>
         </div>
       </div>
 
       {/* Scrollable Controls Body */}
-      <div
-        className={`flex-1 overflow-y-auto panel-scroll px-4 py-3 space-y-4 ${
-          mobileExpanded ? 'block' : 'hidden md:block'
-        }`}
-      >
-        {/* Black & White Segmented Tabs */}
-        <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-black/70 border border-white/15">
-          <button
-            type="button"
-            onClick={() => setActiveTab('router')}
-            className={`py-1.5 px-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
-              activeTab === 'router'
-                ? 'bg-white text-black font-semibold'
-                : 'text-neutral-400 hover:text-white'
-            }`}
-          >
-            Route
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('corridors')}
-            className={`py-1.5 px-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
-              activeTab === 'corridors'
-                ? 'bg-white text-black font-semibold'
-                : 'text-neutral-400 hover:text-white'
-            }`}
-          >
-            Corridors
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('fleet')}
-            className={`py-1.5 px-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
-              activeTab === 'fleet'
-                ? 'bg-white text-black font-semibold'
-                : 'text-neutral-400 hover:text-white'
-            }`}
-          >
-            Fleet &amp; Layers
-          </button>
-        </div>
-
-        {/* TAB 1: Interactive Route */}
-        {activeTab === 'router' && (
+      <div className="flex-1 min-h-0 overflow-y-auto panel-scroll px-4 py-3 space-y-4">
+        {/* Main Route View (Only Route remains here) */}
+        {!showConditions && (
           <div className="space-y-4">
             {/* Landmark / Address Search (Geocoding API + Spatial k-d Tree Snap) */}
             <div className="space-y-1.5">
@@ -405,10 +350,14 @@ export const DispatcherPanel: React.FC<DispatcherPanelProps> = ({
                   type="text"
                   value={placeQuery}
                   onChange={(e) => setPlaceQuery(e.target.value)}
-                  disabled={!graph || isNavigating}
-                  placeholder="Search Manda Hill, Kanyama, Kabulonga..."
+                  disabled={!graph || isNavigating || !conditionsSet}
+                  placeholder={
+                    conditionsSet
+                      ? 'Search Manda Hill, Kanyama, Kabulonga...'
+                      : 'Set conditions under gear icon first...'
+                  }
                   aria-label="Search Lusaka landmark or address"
-                  className="w-full rounded-xl bg-black/75 border border-white/15 pl-8 pr-8 py-2 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/40 disabled:opacity-50"
+                  className="w-full rounded-xl bg-black/75 border border-white/15 pl-8 pr-8 py-2 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-white/40 disabled:opacity-45 disabled:cursor-not-allowed"
                 />
                 {placeQuery && (
                   <button
@@ -491,7 +440,7 @@ export const DispatcherPanel: React.FC<DispatcherPanelProps> = ({
                 <>
                   <button
                     type="button"
-                    onClick={() => setMobileExpanded(false)}
+                    onClick={onFinishStops}
                     className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold border bg-amber-500 border-amber-400 text-black transition-colors"
                   >
                     <MapPin className="w-3.5 h-3.5" />
@@ -508,12 +457,14 @@ export const DispatcherPanel: React.FC<DispatcherPanelProps> = ({
               ) : (
                 <button
                   type="button"
-                  onClick={() => {
-                    setMobileExpanded(false);
-                    onStartPickRoute();
-                  }}
-                  disabled={!graph || isNavigating}
-                  className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold border transition-colors disabled:opacity-50 ${
+                  onClick={onStartPickRoute}
+                  disabled={!graph || isNavigating || !conditionsSet}
+                  title={
+                    !conditionsSet
+                      ? 'Set routing conditions under the gear icon first'
+                      : 'Click map points to build a route'
+                  }
+                  className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold border transition-colors disabled:opacity-45 disabled:cursor-not-allowed ${
                     routePickMode !== 'idle'
                       ? 'bg-emerald-500 border-emerald-400 text-black'
                       : 'bg-white border-white text-black hover:bg-neutral-200'
@@ -525,7 +476,7 @@ export const DispatcherPanel: React.FC<DispatcherPanelProps> = ({
                       ? 'Click Map: Origin (A)'
                       : routePickMode === 'destination'
                         ? 'Click Map: Dest (B)'
-                        : 'Click Map to Route'}
+                        : 'Set Route'}
                   </span>
                 </button>
               )}
@@ -549,7 +500,7 @@ export const DispatcherPanel: React.FC<DispatcherPanelProps> = ({
                   <span className="w-5 h-5 rounded-full bg-black border-2 border-emerald-400 font-mono-tabular text-[10px] font-bold flex items-center justify-center">
                     A
                   </span>
-                  <span className="text-neutral-300">Origin</span>
+                  <span className="text-neutral-300">Start</span>
                 </div>
                 <span className="font-mono-tabular text-[11px] text-neutral-300">
                   {originPoint
@@ -602,10 +553,7 @@ export const DispatcherPanel: React.FC<DispatcherPanelProps> = ({
             {originPoint && destinationPoint && routePickMode === 'idle' && !isNavigating && (
               <button
                 type="button"
-                onClick={() => {
-                  setMobileExpanded(false);
-                  onStartAddStop();
-                }}
+                onClick={onStartAddStop}
                 className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-neutral-900/90 hover:bg-neutral-800 border border-white/15 text-xs font-medium text-neutral-200 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
@@ -702,20 +650,40 @@ export const DispatcherPanel: React.FC<DispatcherPanelProps> = ({
                   </div>
                 )}
               </div>
-            ) : (
-              <div className="rounded-xl bg-black/50 border border-white/10 p-3 text-[11px] text-neutral-400 leading-relaxed">
-                Click <strong className="text-white">Click Map to Route</strong> first, then tap
-                the map to set Origin (<strong className="text-white">A</strong>), Destination (
-                <strong className="text-white">B</strong>), and any optional Stops before starting
-                3D GPS navigation.
-              </div>
-            )}
+            ) : null}
           </div>
         )}
 
-        {/* TAB 2: Time of Day & Live OSM Corridors */}
-        {activeTab === 'corridors' && (
+        {/* GEAR CONDITIONS VIEW: Corridors + Fleet & Layers */}
+        {showConditions && (
           <div className="space-y-4">
+            <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-black/70 border border-white/15">
+              <button
+                type="button"
+                onClick={() => setSettingsTab('corridors')}
+                className={`py-1.5 px-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
+                  settingsTab === 'corridors'
+                    ? 'bg-white text-black font-semibold'
+                    : 'text-neutral-400 hover:text-white'
+                }`}
+              >
+                Corridors
+              </button>
+              <button
+                type="button"
+                onClick={() => setSettingsTab('fleet')}
+                className={`py-1.5 px-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
+                  settingsTab === 'fleet'
+                    ? 'bg-white text-black font-semibold'
+                    : 'text-neutral-400 hover:text-white'
+                }`}
+              >
+                Fleet &amp; Layers
+              </button>
+            </div>
+
+            {settingsTab === 'corridors' && (
+              <div className="space-y-4">
             {/* Departure Time Slider */}
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs">
@@ -872,11 +840,10 @@ export const DispatcherPanel: React.FC<DispatcherPanelProps> = ({
               )}
             </div>
           </div>
-        )}
+            )}
 
-        {/* TAB 3: Fleet Vehicle, Friction Modifiers & Map Layers */}
-        {activeTab === 'fleet' && (
-          <div className="space-y-4">
+            {settingsTab === 'fleet' && (
+              <div className="space-y-4">
             {/* Vehicle Class Selector */}
             <div className="space-y-2">
               <div className="text-xs font-medium text-neutral-200">Fleet Vehicle Class</div>
@@ -1094,49 +1061,66 @@ export const DispatcherPanel: React.FC<DispatcherPanelProps> = ({
               </div>
             </div>
           </div>
+            )}
+          </div>
         )}
       </div>
 
-      {/* Bottom Start Navigation Footer */}
+      {/* Bottom Footer: Apply Conditions (in Gear view) or Start Navigation (in Route view) */}
       <div className="px-4 py-3 border-t border-white/15 shrink-0 bg-black/50 md:rounded-b-2xl">
-        <button
-          type="button"
-          onClick={() => {
-            if (!aStarResult) return;
-            setMobileExpanded(false);
-            onToggleNavigation();
-          }}
-          disabled={!graph || !aStarResult}
-          title={
-            !aStarResult
-              ? 'Use Click Map to Route to set points A and B first'
-              : isNavigating
-                ? 'Exit 3D GPS navigation'
-                : 'Start 3D GPS navigation'
-          }
-          className={`w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
-            isNavigating
-              ? 'bg-emerald-500 hover:bg-emerald-400 text-black'
-              : 'bg-white hover:bg-neutral-200 text-black'
-          }`}
-        >
-          {isNavigating ? (
-            <>
-              <Square className="w-3.5 h-3.5 fill-current" />
-              <span>Stop Navigation</span>
-              {gpsTelemetry && (
-                <span className="font-mono-tabular text-[11px] font-medium opacity-80">
-                  · {gpsTelemetry.speedKmh} km/h
-                </span>
-              )}
-            </>
-          ) : (
-            <>
-              <Navigation className="w-3.5 h-3.5" />
-              <span>Start Navigation</span>
-            </>
-          )}
-        </button>
+        {showConditions ? (
+          <button
+            type="button"
+            onClick={() => {
+              onConfirmConditions();
+              setShowConditions(false);
+            }}
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-black transition-colors"
+          >
+            <Settings className="w-3.5 h-3.5" />
+            <span>Apply Conditions &amp; Route</span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => {
+              if (!aStarResult || !conditionsSet) return;
+              onToggleNavigation();
+            }}
+            disabled={!graph || !aStarResult || !conditionsSet}
+            title={
+              !conditionsSet
+                ? 'Set routing conditions under the gear icon first'
+                : !aStarResult
+                  ? 'Use Click Map to Route to set points A and B first'
+                  : isNavigating
+                    ? 'Exit 3D GPS navigation'
+                    : 'Start 3D GPS navigation'
+            }
+            className={`w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
+              isNavigating
+                ? 'bg-emerald-500 hover:bg-emerald-400 text-black'
+                : 'bg-white hover:bg-neutral-200 text-black'
+            }`}
+          >
+            {isNavigating ? (
+              <>
+                <Square className="w-3.5 h-3.5 fill-current" />
+                <span>Stop Navigation</span>
+                {gpsTelemetry && (
+                  <span className="font-mono-tabular text-[11px] font-medium opacity-80">
+                    · {gpsTelemetry.speedKmh} km/h
+                  </span>
+                )}
+              </>
+            ) : (
+              <>
+                <Navigation className="w-3.5 h-3.5" />
+                <span>Start Navigation</span>
+              </>
+            )}
+          </button>
+        )}
       </div>
     </aside>
     </>
